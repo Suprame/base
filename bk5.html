@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supra Games - Consoles, Games e Assistência Técnica | Fortaleza</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #0f0f1a; color: #fff; }
+
+/* ========= HEADER ========= */
+header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 15px 5%; position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5); border-bottom: 2px solid #e94560;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; gap: 15px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.logo-icon {
+    width: 50px; height: 50px; background: linear-gradient(135deg, #e94560, #ff6b6b);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 22px; color: #fff; box-shadow: 0 0 20px rgba(233,69,96,0.6); transform: rotate(-5deg);
+}
+.logo-text h1 {
+    font-size: 24px; background: linear-gradient(90deg, #fff, #e94560);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1px;
+}
+.logo-text span { font-size: 10px; color: #aaa; letter-spacing: 3px; }
+nav ul { display: flex; list-style: none; gap: 22px; }
+nav a { color: #ccc; text-decoration: none; font-weight: 500; transition: 0.3s; font-size: 14px; }
+nav a:hover { color: #e94560; }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.login-btn {
+    background: transparent; color: #fff; border: 1px solid #e94560;
+    padding: 10px 18px; border-radius: 30px; cursor: pointer; font-weight: 600;
+    font-size: 13px; display: flex; align-items: center; gap: 6px; transition: 0.3s;
+}
+.login-btn:hover { background: rgba(233,69,96,0.15); transform: translateY(-2px); }
+
+.user-menu {
+    display: flex; align-items: center; gap: 8px;
+    background: #16213e; padding: 5px 14px 5px 5px; border-radius: 30px;
+    border: 1px solid #2a2a3e; transition: 0.3s; cursor: pointer; position: relative;
+}
+.user-menu:hover { border-color: #e94560; }
+.user-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, #e94560, #ff6b6b);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: #fff;
+}
+.user-email { font-size: 12px; color: #ccc; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.user-dropdown {
+    position: absolute; top: calc(100% + 8px); right: 0;
+    background: #1a1a2e; border: 1px solid #2a2a3e; border-radius: 12px;
+    min-width: 200px; padding: 8px; z-index: 1001;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none;
+}
+.user-dropdown.active { display: block; }
+.user-dropdown .user-info { padding: 10px 12px; border-bottom: 1px solid #2a2a3e; margin-bottom: 6px; }
+.user-dropdown .user-info small { font-size: 11px; color: #888; display: block; }
+.user-dropdown .user-info strong { font-size: 13px; color: #fff; }
+.user-dropdown button {
+    width: 100%; background: none; border: none; color: #ccc; text-align: left;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: 0.2s;
+}
+.user-dropdown button:hover { background: rgba(233,69,96,0.15); color: #fff; }
+.user-dropdown button.logout { color: #ff6b6b; }
+
+.cart-btn {
+    background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; border: none;
+    padding: 10px 18px; border-radius: 30px; cursor: pointer; font-weight: 600; font-size: 13px;
+    display: flex; align-items: center; gap: 6px; transition: 0.3s; position: relative;
+}
+.cart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,69,96,0.5); }
+.cart-count {
+    background: #fff; color: #e94560; border-radius: 50%; width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+}
+
+/* ========= HERO ========= */
+.hero {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+    padding: 60px 5%; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+    content: ''; position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(233,69,96,0.3), transparent);
+    top: -200px; right: -100px; border-radius: 50%;
+}
+.hero h2 { font-size: 40px; margin-bottom: 15px; position: relative; }
+.hero h2 span { color: #e94560; }
+.hero p { color: #bbb; font-size: 17px; max-width: 700px; margin: 0 auto 25px; position: relative; }
+.hero-badge {
+    display: inline-block; background: rgba(233,69,96,0.2); border: 1px solid #e94560;
+    padding: 8px 20px; border-radius: 30px; color: #e94560; font-weight: 600; margin-bottom: 20px; font-size: 13px;
+}
+
+/* ========= INFO BAR ========= */
+.info-bar { background: linear-gradient(135deg, #0f3460, #16213e); padding: 20px 5%; border-bottom: 1px solid #1a1a2e; }
+.info-bar-content {
+    max-width: 1400px; margin: 0 auto; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+}
+.info-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid #2a2a3e; transition: 0.3s;
+}
+.info-item:hover { border-color: #e94560; }
+.info-icon { font-size: 24px; flex-shrink: 0; }
+.info-text h5 { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.info-text p, .info-text a { font-size: 13px; color: #fff; text-decoration: none; font-weight: 600; transition: 0.2s; }
+.info-text a:hover { color: #e94560; }
+
+/* ========= SECTIONS ========= */
+.section-title { text-align: center; padding: 40px 5% 10px; max-width: 1400px; margin: 0 auto; }
+.section-title h2 { font-size: 30px; margin-bottom: 8px; }
+.section-title h2 span { color: #e94560; }
+.section-title p { color: #888; font-size: 14px; }
+
+.filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 30px 5% 10px; max-width: 1400px; margin: 0 auto; }
+.filter-btn {
+    background: #1a1a2e; color: #ccc; border: 1px solid #333; padding: 9px 20px;
+    border-radius: 30px; cursor: pointer; font-weight: 500; transition: 0.3s; font-size: 13px;
+}
+.filter-btn:hover, .filter-btn.active { background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; border-color: transparent; }
+
+/* ========= PRODUCTS ========= */
+.products {
+    max-width: 1400px; margin: 0 auto; padding: 30px 5% 60px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px;
+}
+.product-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 16px; overflow: hidden;
+    transition: 0.3s; border: 1px solid #2a2a3e; display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-8px); border-color: #e94560; box-shadow: 0 15px 40px rgba(233,69,96,0.3); }
+.product-img {
+    height: 190px; display: flex; align-items: center; justify-content: center; font-size: 70px;
+    background: linear-gradient(135deg, #0f3460, #16213e); position: relative;
+}
+.product-tag {
+    position: absolute; top: 12px; right: 12px; background: #e94560; color: #fff;
+    padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700;
+}
+.product-info { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.product-info h3 { font-size: 17px; margin-bottom: 6px; color: #fff; }
+.product-desc { color: #888; font-size: 12px; margin-bottom: 14px; flex: 1; }
+.product-price { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.price-old { color: #666; text-decoration: line-through; font-size: 12px; }
+.price-new { color: #e94560; font-size: 20px; font-weight: 800; }
+.add-btn {
+    background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; border: none;
+    padding: 11px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 13px;
+}
+.add-btn:hover { box-shadow: 0 8px 20px rgba(233,69,96,0.5); transform: scale(1.02); }
+
+/* ========= SERVICES ========= */
+.services-section { background: linear-gradient(135deg, #0a0a14 0%, #16213e 100%); padding: 60px 5%; }
+.services-container { max-width: 1400px; margin: 0 auto; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 40px; }
+.service-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 16px; padding: 24px;
+    border: 1px solid #2a2a3e; transition: 0.3s; display: flex; flex-direction: column; position: relative; overflow: hidden;
+}
+.service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, #e94560, #ff6b6b); transform: scaleX(0); transform-origin: left; transition: 0.3s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { transform: translateY(-5px); border-color: #e94560; box-shadow: 0 15px 40px rgba(233,69,96,0.25); }
+.service-icon {
+    width: 60px; height: 60px; background: linear-gradient(135deg, rgba(233,69,96,0.2), rgba(255,107,107,0.1));
+    border: 1px solid rgba(233,69,96,0.3); border-radius: 14px; display: flex; align-items: center;
+    justify-content: center; font-size: 30px; margin-bottom: 16px;
+}
+.service-card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+.service-card p { color: #999; font-size: 12px; line-height: 1.6; margin-bottom: 16px; flex: 1; }
+.service-features { list-style: none; margin-bottom: 16px; }
+.service-features li { color: #bbb; font-size: 12px; padding: 4px 0; padding-left: 18px; position: relative; }
+.service-features li::before { content: '✓'; position: absolute; left: 0; color: #e94560; font-weight: 700; }
+.service-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #2a2a3e; gap: 10px; }
+.service-price { display: flex; flex-direction: column; }
+.service-price small { color: #666; font-size: 10px; margin-bottom: 2px; }
+.service-price strong { color: #e94560; font-size: 18px; font-weight: 800; }
+.service-badge { position: absolute; top: 15px; right: 15px; background: #e94560; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; }
+.btn-service {
+    background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; border: none;
+    padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s;
+    font-size: 12px; white-space: nowrap;
+}
+.btn-service:hover { box-shadow: 0 8px 20px rgba(233,69,96,0.5); transform: scale(1.03); }
+.btn-whats-service {
+    background: #25d366; color: #fff; border: none; padding: 9px 12px; border-radius: 10px;
+    cursor: pointer; font-size: 15px; transition: 0.3s;
+}
+.btn-whats-service:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(37,211,102,0.5); }
+
+.process-steps {
+    max-width: 1400px; margin: 60px auto 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 0 5%;
+}
+.step { text-align: center; padding: 25px 15px; }
+.step-num {
+    width: 55px; height: 55px; background: linear-gradient(135deg, #e94560, #ff6b6b);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; margin: 0 auto 15px; box-shadow: 0 0 25px rgba(233,69,96,0.5);
+}
+.step h4 { font-size: 15px; margin-bottom: 8px; }
+.step p { color: #888; font-size: 12px; }
+
+/* ========= INSTAGRAM ========= */
+.instagram-section { max-width: 1400px; margin: 40px auto; padding: 0 5%; display: flex; justify-content: center; }
+.instagram-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid #2a2a3e;
+    border-radius: 20px; padding: 40px; text-align: center; max-width: 600px; width: 100%; transition: 0.3s;
+}
+.instagram-card:hover { border-color: #e94560; }
+.instagram-icon {
+    width: 80px; height: 80px; margin: 0 auto 20px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 42px; box-shadow: 0 10px 30px rgba(220,39,67,0.4);
+}
+.instagram-card h3 { font-size: 24px; margin-bottom: 8px; }
+.instagram-card p { color: #888; margin-bottom: 25px; font-size: 14px; }
+.instagram-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff; padding: 14px 32px; border-radius: 30px; text-decoration: none;
+    font-weight: 700; font-size: 15px; transition: 0.3s;
+}
+.instagram-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(220,39,67,0.5); }
+
+/* ========= MARKETPLACES ========= */
+.marketplaces { max-width: 1400px; margin: 0 auto; padding: 40px 5%; text-align: center; }
+.marketplaces h2 { font-size: 28px; margin-bottom: 10px; }
+.marketplaces p { color: #888; margin-bottom: 30px; }
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+.mk-card { background: #1a1a2e; border: 1px solid #2a2a3e; border-radius: 14px; padding: 25px 15px; transition: 0.3s; cursor: pointer; }
+.mk-card:hover { border-color: #e94560; transform: translateY(-5px); }
+.mk-icon { font-size: 40px; margin-bottom: 10px; }
+.mk-card h4 { font-size: 15px; margin-bottom: 5px; }
+.mk-card span { font-size: 12px; color: #888; }
+
+/* ========= LOCATION ========= */
+.location-section { max-width: 1400px; margin: 40px auto; padding: 0 5%; }
+.location-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid #2a2a3e;
+    border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+.location-info h2 { font-size: 30px; margin-bottom: 10px; }
+.location-info h2 span { color: #e94560; }
+.location-info > p { color: #888; margin-bottom: 25px; }
+.location-detail {
+    display: flex; align-items: flex-start; gap: 15px; margin-bottom: 18px; padding: 15px;
+    background: rgba(255,255,255,0.03); border-radius: 12px; border-left: 3px solid #e94560;
+}
+.location-detail .det-icon { font-size: 22px; flex-shrink: 0; }
+.location-detail h5 { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.location-detail p, .location-detail a { color: #fff; font-weight: 600; text-decoration: none; font-size: 14px; transition: 0.2s; }
+.location-detail a:hover { color: #e94560; }
+.map-container {
+    background: #0f3460; border-radius: 16px; height: 350px; display: flex;
+    align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1px solid #2a2a3e;
+}
+.map-placeholder { text-align: center; padding: 30px; }
+.map-placeholder .pin { font-size: 60px; margin-bottom: 15px; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.map-placeholder h4 { font-size: 20px; margin-bottom: 8px; }
+.map-placeholder p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+.map-btn {
+    display: inline-block; background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff;
+    padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 600;
+    font-size: 14px; transition: 0.3s;
+}
+.map-btn:hover { box-shadow: 0 8px 20px rgba(233,69,96,0.5); transform: translateY(-2px); }
+
+/* ========= WHATSAPP FLOAT ========= */
+.whatsapp-float {
+    position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px;
+    background: #25d366; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 32px; cursor: pointer; z-index: 1500;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.5); transition: 0.3s; text-decoration: none;
+    animation: pulse 2s infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* ========= FOOTER ========= */
+footer { background: #0a0a14; padding: 40px 5% 20px; margin-top: 40px; border-top: 2px solid #1a1a2e; }
+.footer-content {
+    max-width: 1400px; margin: 0 auto; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px;
+}
+.footer-col h4 { color: #e94560; margin-bottom: 15px; font-size: 15px; }
+.footer-col p, .footer-col a { color: #888; font-size: 12px; text-decoration: none; display: block; margin-bottom: 8px; transition: 0.2s; }
+.footer-col a:hover { color: #e94560; }
+.footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #1a1a2e; color: #555; font-size: 12px; }
+
+/* ========= CART ========= */
+.cart-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 2000; display: none; backdrop-filter: blur(3px);
+}
+.cart-overlay.active { display: block; }
+.cart-sidebar {
+    position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100%;
+    background: #1a1a2e; z-index: 2001; display: flex; flex-direction: column;
+    transition: right 0.35s ease; box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+}
+.cart-sidebar.active { right: 0; }
+.cart-header {
+    padding: 20px; background: linear-gradient(135deg, #16213e, #0f3460);
+    display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e94560;
+}
+.cart-header h3 { font-size: 18px; }
+.close-cart { background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; transition: 0.3s; }
+.close-cart:hover { color: #e94560; transform: rotate(90deg); }
+.cart-items { flex: 1; overflow-y: auto; padding: 15px; }
+.cart-empty { text-align: center; color: #666; padding: 60px 20px; }
+.cart-empty-icon { font-size: 60px; margin-bottom: 15px; }
+.cart-item {
+    display: flex; gap: 12px; background: #16213e; border-radius: 12px;
+    padding: 12px; margin-bottom: 12px; align-items: center;
+}
+.cart-item-img {
+    width: 55px; height: 55px; background: linear-gradient(135deg, #0f3460, #16213e);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-info h4 { font-size: 13px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-info .item-price { color: #e94560; font-weight: 700; font-size: 14px; }
+.cart-item-info .item-type { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+.qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.qty-btn {
+    background: #0f3460; color: #fff; border: none; width: 24px; height: 24px;
+    border-radius: 6px; cursor: pointer; font-weight: 700; transition: 0.2s;
+}
+.qty-btn:hover { background: #e94560; }
+.qty-num { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+.remove-item { background: none; border: none; color: #888; cursor: pointer; font-size: 18px; transition: 0.2s; padding: 5px; }
+.remove-item:hover { color: #e94560; }
+.cart-footer { padding: 20px; background: #16213e; border-top: 2px solid #0f3460; }
+.cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 17px; font-weight: 600; }
+.cart-total span:last-child { color: #e94560; font-size: 22px; }
+.checkout-btn {
+    width: 100%; background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; border: none;
+    padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s;
+}
+.checkout-btn:hover { box-shadow: 0 8px 25px rgba(233,69,96,0.6); }
+
+/* ========= TOAST ========= */
+.toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; padding: 14px 28px;
+    border-radius: 30px; font-weight: 600; z-index: 3000; opacity: 0; transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(233,69,96,0.5); font-size: 14px; text-align: center; max-width: 90%;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ========= CHECKOUT MODAL ========= */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 4000; display: none;
+    align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px);
+}
+.modal-overlay.active { display: flex; }
+.modal {
+    background: #1a1a2e; border-radius: 20px; padding: 32px; max-width: 460px; width: 100%;
+    text-align: center; border: 1px solid #e94560; animation: popIn 0.3s ease;
+}
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { font-size: 22px; margin-bottom: 10px; color: #e94560; }
+.modal p { color: #aaa; margin-bottom: 22px; line-height: 1.6; font-size: 13px; }
+.modal-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.modal-option {
+    background: #16213e; border: 1px solid #2a2a3e; color: #fff; padding: 14px; border-radius: 12px;
+    cursor: pointer; font-weight: 600; transition: 0.3s; display: flex;
+    align-items: center; justify-content: space-between; font-size: 13px;
+}
+.modal-option:hover { border-color: #e94560; background: #0f3460; }
+.modal-close {
+    background: #333; color: #fff; border: none; padding: 11px 28px; border-radius: 10px;
+    cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 13px;
+}
+.modal-close:hover { background: #444; }
+
+/* ========= AUTH MODAL ========= */
+.auth-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 5000; display: none;
+    align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px);
+}
+.auth-modal.active { display: flex; }
+.auth-box {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid #e94560;
+    border-radius: 20px; padding: 35px 30px; max-width: 420px; width: 100%; position: relative;
+    animation: popIn 0.3s ease;
+}
+.auth-close {
+    position: absolute; top: 12px; right: 15px; background: none; border: none;
+    color: #888; font-size: 24px; cursor: pointer; transition: 0.2s;
+}
+.auth-close:hover { color: #e94560; transform: rotate(90deg); }
+.auth-logo { text-align: center; margin-bottom: 22px; }
+.auth-logo .logo-icon { margin: 0 auto 12px; width: 55px; height: 55px; font-size: 24px; }
+.auth-logo h2 { font-size: 22px; margin-bottom: 4px; }
+.auth-logo h2 span { color: #e94560; }
+.auth-logo p { color: #888; font-size: 12px; }
+
+.auth-tabs {
+    display: flex; background: #0f3460; border-radius: 10px; padding: 4px; margin-bottom: 22px;
+}
+.auth-tab {
+    flex: 1; background: none; border: none; color: #888; padding: 10px;
+    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.3s;
+}
+.auth-tab.active { background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; }
+
+.auth-form { display: none; flex-direction: column; gap: 14px; }
+.auth-form.active { display: flex; }
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 12px; color: #aaa; font-weight: 500; }
+.form-group input {
+    background: #0f0f1a; border: 1px solid #2a2a3e; color: #fff;
+    padding: 12px 15px; border-radius: 10px; font-size: 14px; transition: 0.3s; outline: none;
+}
+.form-group input:focus { border-color: #e94560; box-shadow: 0 0 0 3px rgba(233,69,96,0.15); }
+
+.auth-submit {
+    background: linear-gradient(135deg, #e94560, #ff6b6b); color: #fff; border: none;
+    padding: 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px;
+    transition: 0.3s; margin-top: 6px;
+}
+.auth-submit:hover { box-shadow: 0 8px 20px rgba(233,69,96,0.5); }
+.auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-error {
+    background: rgba(233,69,96,0.15); border: 1px solid #e94560; color: #ff6b6b;
+    padding: 10px 14px; border-radius: 8px; font-size: 12px; display: none; margin-top: 10px;
+}
+.auth-error.show { display: block; }
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 900px) {
+    .location-card { grid-template-columns: 1fr; padding: 25px; }
+    .map-container { height: 280px; }
+}
+@media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero h2 { font-size: 26px; }
+    .hero p { font-size: 14px; }
+    .logo-text h1 { font-size: 19px; }
+    .location-info h2 { font-size: 22px; }
+    .whatsapp-float { width: 55px; height: 55px; font-size: 28px; }
+    .section-title h2 { font-size: 22px; }
+    .user-email { display: none; }
+    .header-actions { gap: 6px; }
+    .cart-btn span:first-child { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon">SG</div>
+            <div class="logo-text">
+                <h1>SUPRA GAMES</h1>
+                <span>CONSOLES & ASSISTÊNCIA</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#localizacao">Localização</a></li>
+                <li><a href="#marketplaces">Marketplaces</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <!-- Login -->
+            <button class="login-btn" id="loginBtn" onclick="openAuth()">👤 Entrar</button>
+            <!-- User menu (escondido por padrão) -->
+            <div class="user-menu" id="userMenu" style="display:none;" onclick="toggleUserDropdown(event)">
+                <div class="user-avatar" id="userAvatar">?</div>
+                <span class="user-email" id="userEmail">--</span>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <small>Logado como</small>
+                        <strong id="userEmailDropdown">--</strong>
+                    </div>
+                    <button onclick="openCart()">🛒 Meu carrinho</button>
+                    <!-- Correção: chamando o logout -->
+                    <button class="logout" onclick="logout(event)">🚪 Sair</button>
+                </div>
+            </div>
+            <!-- Carrinho -->
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 <span>Carrinho</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-badge">🎮 LOJA E ASSISTÊNCIA TÉCNICA - FORTALEZA/CE</div>
+    <h2>Consoles, Games e <span>Manutenção Especializada</span></h2>
+    <p>Vendemos consoles originais e realizamos manutenção de PCs e consoles. Faça login para salvar seu carrinho!</p>
+</section>
+
+<div class="info-bar">
+    <div class="info-bar-content">
+        <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-text">
+                <h5>Endereço</h5>
+                <p>Rua Júlia Sales, 183 - Fortaleza/CE</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">💬</div>
+            <div class="info-text">
+                <h5>WhatsApp</h5>
+                <a href="https://wa.me/558596594866" target="_blank">+55 85 9659-4866</a>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📸</div>
+            <div class="info-text">
+                <h5>Instagram</h5>
+                <a href="https://www.instagram.com/SEU_INSTAGRAM_AQUI" target="_blank">@SEU_INSTAGRAM_AQUI</a>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">🔧</div>
+            <div class="info-text">
+                <h5>Assistência Técnica</h5>
+                <p>Orçamento grátis e sem compromisso</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUTOS -->
+<div class="section-title">
+    <h2>Nossos <span>Consoles</span></h2>
+    <p>Produtos originais, lacrados e com garantia</p>
+</div>
+<div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('playstation', this)">PlayStation</button>
+    <button class="filter-btn" onclick="filterProducts('xbox', this)">Xbox</button>
+</div>
+<section class="products" id="produtos"></section>
+
+<!-- SERVIÇOS -->
+<section class="services-section" id="servicos">
+    <div class="services-container">
+        <div class="section-title" style="padding-top:0;">
+            <div class="hero-badge" style="margin-bottom:15px;">🔧 ASSISTÊNCIA ESPECIALIZADA</div>
+            <h2>Serviços de <span>Manutenção</span></h2>
+            <p>PCs e consoles com técnicos certificados — orçamento gratuito</p>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterServices('all', this)">Todos</button>
+            <button class="filter-btn" onclick="filterServices('console', this)">Consoles</button>
+            <button class="filter-btn" onclick="filterServices('pc', this)">PCs</button>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+        <div class="process-steps">
+            <div class="step"><div class="step-num">1</div><h4>Diagnóstico</h4><p>Analisamos seu equipamento</p></div>
+            <div class="step"><div class="step-num">2</div><h4>Orçamento</h4><p>Enviamos o valor sem compromisso</p></div>
+            <div class="step"><div class="step-num">3</div><h4>Aprovação</h4><p>Você aprova e executamos</p></div>
+            <div class="step"><div class="step-num">4</div><h4>Entrega</h4><p>Equipamento testado</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram-section" id="instagram">
+    <div class="instagram-card">
+        <div class="instagram-icon">📸</div>
+        <h3>Siga a Supra Téc Informática</h3>
+        <p>Acompanhe novidades, promoções, reparos e dicas técnicas!</p>
+        <a href="https://www.instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" class="instagram-btn">
+            <span>📸</span> Seguir no Instagram
+        </a>
+    </div>
+</section>
+
+<!-- MARKETPLACES -->
+<section class="marketplaces" id="marketplaces">
+    <h2>Compre também nos <span style="color:#e94560">Marketplaces</span></h2>
+    <p>Estamos presentes nos principais marketplaces do Brasil.</p>
+    <div class="mk-grid">
+        <div class="mk-card" onclick="window.open('https://www.mercadolivre.com.br','_blank')">
+            <div class="mk-icon">🛒</div><h4>Mercado Livre</h4><span>Loja Oficial</span>
+        </div>
+        <div class="mk-card" onclick="window.open('https://www.amazon.com.br','_blank')">
+            <div class="mk-icon">📦</div><h4>Amazon</h4><span>Vendedor Premium</span>
+        </div>
+        <div class="mk-card" onclick="window.open('https://www.magazineluiza.com.br','_blank')">
+            <div class="mk-icon">🏪</div><h4>Magazine Luiza</h4><span>Parceiro</span>
+        </div>
+        <div class="mk-card" onclick="window.open('https://www.shopee.com.br','_blank')">
+            <div class="mk-icon">🛍️</div><h4>Shopee</h4><span>Loja Verificada</span>
+        </div>
+    </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="location-section" id="localizacao">
+    <div class="location-card">
+        <div class="location-info">
+            <h2>Venha nos <span>visitar</span></h2>
+            <p>Estamos em Fortaleza prontos para te atender!</p>
+            <div class="location-detail">
+                <div class="det-icon">📍</div>
+                <div><h5>Endereço</h5><p>Rua Júlia Sales, 183 - Fortaleza/CE</p></div>
+            </div>
+            <div class="location-detail">
+                <div class="det-icon">💬</div>
+                <div><h5>WhatsApp</h5><a href="https://wa.me/558596594866" target="_blank">+55 85 9659-4866</a></div>
+            </div>
+            <div class="location-detail">
+                <div class="det-icon">📸</div>
+                <div><h5>Instagram</h5><a href="https://www.instagram.com/SEU_INSTAGRAM_AQUI" target="_blank">@SEU_INSTAGRAM_AQUI</a></div>
+            </div>
+            <div class="location-detail">
+                <div class="det-icon">🕒</div>
+                <div><h5>Horário</h5><p>Seg à Sáb: 9h às 18h</p></div>
+            </div>
+        </div>
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div class="pin">📍</div>
+                <h4>Rua Júlia Sales, 183</h4>
+                <p>Fortaleza - CE</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Júlia+Sales+183+Fortaleza+CE" target="_blank" class="map-btn">🗺️ Ver no Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="contato">
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>Supra Games</h4>
+            <p>Loja especializada em consoles e games em Fortaleza.</p>
+            <p>Assistência técnica de PCs e consoles.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Contato</h4>
+            <a href="https://wa.me/558596594866" target="_blank">💬 WhatsApp: (85) 9659-4866</a>
+            <a href="https://www.instagram.com/SEU_INSTAGRAM_AQUI" target="_blank">📸 Instagram</a>
+            <p>📍 Rua Júlia Sales, 183 - Fortaleza/CE</p>
+        </div>
+        <div class="footer-col">
+            <h4>Marketplaces</h4>
+            <a href="https://www.mercadolivre.com.br" target="_blank">Mercado Livre</a>
+            <a href="https://www.amazon.com.br" target="_blank">Amazon</a>
+            <a href="https://www.shopee.com.br" target="_blank">Shopee</a>
+        </div>
+        <div class="footer-col">
+            <h4>Atendimento</h4>
+            <p>Seg à Sáb: 9h - 18h</p>
+            <p>Fortaleza - Ceará</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2025 Supra Games - Todos os direitos reservados | Rua Júlia Sales, 183 - Fortaleza/CE
+    </div>
+</footer>
+
+<a href="https://wa.me/558596594866?text=Olá!%20Vim%20pelo%20site%20Supra%20Games" target="_blank" class="whatsapp-float" title="WhatsApp">💬</a>
+
+<!-- CARRINHO -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>🛒 Seu Carrinho</h3>
+        <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+        <div class="cart-total"><span>Total:</span><span id="cartTotal">R$ 0,00</span></div>
+        <button class="checkout-btn" onclick="openCheckout()">Finalizar Compra</button>
+    </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+        <h3>🎮 Escolha como finalizar</h3>
+        <p>Selecione o canal de venda para concluir sua compra</p>
+        <div class="modal-options">
+            <button class="modal-option" onclick="finalizePurchase('WhatsApp')"><span>💬 WhatsApp (85) 9659-4866</span><span>→</span></button>
+            <button class="modal-option" onclick="finalizePurchase('Site Oficial')"><span>💳 Site Oficial Supra Games</span><span>→</span></button>
+            <button class="modal-option" onclick="finalizePurchase('Mercado Livre')"><span>🛒 Mercado Livre</span><span>→</span></button>
+            <button class="modal-option" onclick="finalizePurchase('Amazon')"><span>📦 Amazon</span><span>→</span></button>
+            <button class="modal-option" onclick="finalizePurchase('Shopee')"><span>🛍️ Shopee</span><span>→</span></button>
+        </div>
+        <button class="modal-close" onclick="closeCheckout()">Cancelar</button>
+    </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal" id="authModal">
+    <div class="auth-box">
+        <button class="auth-close" onclick="closeAuth()">×</button>
+        <div class="auth-logo">
+            <div class="logo-icon">SG</div>
+            <h2>Supra <span>Games</span></h2>
+            <p>Acesse sua conta para salvar seu carrinho</p>
+        </div>
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Entrar</button>
+            <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Cadastrar</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form class="auth-form active" id="formLogin" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6">
+            </div>
+            <button type="submit" class="auth-submit" id="loginSubmit">Entrar</button>
+            <div class="auth-error" id="loginError"></div>
+        </form>
+
+        <!-- CADASTRO -->
+        <form class="auth-form" id="formRegister" onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Senha (mín. 6 caracteres)</label>
+                <input type="password" id="registerPassword" placeholder="••••••••" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label>Confirmar senha</label>
+                <input type="password" id="registerPasswordConfirm" placeholder="••••••••" required minlength="6">
+            </div>
+            <button type="submit" class="auth-submit" id="registerSubmit">Criar conta</button>
+            <div class="auth-error" id="registerError"></div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast">Adicionado ao carrinho!</div>
+
+<!-- ========= FIREBASE + LÓGICA DO SITE ========= -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, deleteDoc, collection, getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* ==== FIREBASE CONFIG ==== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDd9hrwTWQPg0S03nWxX1UhDMdIe-Gdrqo",
+  authDomain: "supra-games.firebaseapp.com",
+  projectId: "supra-games",
+  storageBucket: "supra-games.firebasestorage.app",
+  messagingSenderId: "1037869043351",
+  appId: "1:1037869043351:web:20e71e8488ae4c9231a3d2",
+  measurementId: "G-4LGSVH7QZ5"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ========= DADOS ========= */
+const WHATSAPP_NUMBER = "558596594866";
+
+const products = [
+  { id: 1, name: "PlayStation 2 Slim", desc: "Console PS2 Slim original com 1 controle", price: 599.90, oldPrice: 749.90, emoji: "🎮", category: "playstation", tag: "OFERTA" },
+  { id: 2, name: "PlayStation 3 Super Slim", desc: "PS3 500GB com controle e cabo HDMI", price: 1099.90, oldPrice: 1299.90, emoji: "🕹️", category: "playstation", tag: "PROMO" },
+  { id: 3, name: "PlayStation 4 Slim", desc: "PS4 Slim 1TB com 1 controle DualShock 4", price: 1899.90, oldPrice: 2299.90, emoji: "🎯", category: "playstation", tag: "OFERTA" },
+  { id: 4, name: "PlayStation 5 Slim", desc: "PS5 Slim Digital 1TB + 1 controle", price: 3799.90, oldPrice: 4299.90, emoji: "🎮", category: "playstation", tag: "LANÇAMENTO" },
+  { id: 5, name: "Xbox Original", desc: "Console Xbox clássico com controle", price: 499.90, oldPrice: 649.90, emoji: "🟢", category: "xbox", tag: "RARIDADE" },
+  { id: 6, name: "Xbox 360 Slim", desc: "Xbox 360 250GB com controle original", price: 899.90, oldPrice: 1099.90, emoji: "🎮", category: "xbox", tag: "OFERTA" },
+  { id: 7, name: "Xbox One S", desc: "Xbox One S 1TB 4K com controle", price: 1599.90, oldPrice: 1899.90, emoji: "⚡", category: "xbox", tag: "PROMO" },
+  { id: 8, name: "Xbox Series X", desc: "Xbox Series X 1TB 4K 120fps", price: 4299.90, oldPrice: 4799.90, emoji: "🔥", category: "xbox", tag: "TOP" }
+];
+
+const services = [
+  { id: 101, name: "Limpeza e Troca de Pasta Térmica - PS4", category: "console", desc: "Limpeza interna completa, troca de pasta térmica e teste.", features: ["Redução de superaquecimento","Menos ruído do cooler","Garantia de 90 dias"], price: 149.90, emoji: "🧹", badge: "POPULAR" },
+  { id: 102, name: "Reparo HDMI - PS3 / PS4 / PS5", category: "console", desc: "Substituição do conector HDMI com solda profissional.", features: ["Solda com estação de ar","Teste de imagem 4K","Peça inclusa"], price: 249.90, emoji: "🔌", badge: "" },
+  { id: 103, name: "Desbloqueio Xbox 360", category: "console", desc: "Desbloqueio RGH com dash personalizada.", features: ["Aurora / Freestyle","HD externo opcional","Suporte técnico"], price: 299.90, emoji: "🔓", badge: "" },
+  { id: 104, name: "Troca de Leitor Óptico - PS2 / PS3", category: "console", desc: "Substituição do leitor de discos com peça original.", features: ["Leitor novo","Teste com jogos","Garantia 90 dias"], price: 189.90, emoji: "💿", badge: "" },
+  { id: 105, name: "Manutenção Preventiva PC Gamer", category: "pc", desc: "Limpeza completa, pasta térmica, cabos e benchmark.", features: ["Limpeza de componentes","Pasta (CPU/GPU)","Relatório de temperaturas"], price: 199.90, emoji: "🖥️", badge: "TOP" },
+  { id: 106, name: "Formatação + Instalação Windows", category: "pc", desc: "Formatação, Windows, drivers e programas essenciais.", features: ["Windows 10/11","Drivers atualizados","Backup dos dados"], price: 129.90, emoji: "💾", badge: "" },
+  { id: 107, name: "Upgrade SSD / RAM - Notebook e PC", category: "pc", desc: "Instalação de SSD e/ou memória RAM com migração.", features: ["Migração de dados","Clonagem do sistema","Teste de performance"], price: 99.90, emoji: "⚙️", badge: "RÁPIDO" },
+  { id: 108, name: "Reparo de Placa-Mãe", category: "pc", desc: "Diagnóstico e reparo em nível de componente.", features: ["Diagnóstico avançado","Troca de SMD","Garantia 90 dias"], price: 349.90, emoji: "🔧", badge: "" }
+];
+
+let cart = [];
+let currentUser = null;
+
+/* ========= RENDER ========= */
+window.renderProducts = function(filter = 'all') {
+  const container = document.getElementById('produtos');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  container.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">${p.emoji}<span class="product-tag">${p.tag}</span></div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-price">
+          <span class="price-old">R$ ${p.oldPrice.toFixed(2)}</span>
+          <span class="price-new">R$ ${p.price.toFixed(2)}</span>
+        </div>
+        <button class="add-btn" onclick="addToCart(${p.id}, 'product')">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  `).join('');
+};
+
+window.renderServices = function(filter = 'all') {
+  const container = document.getElementById('servicesGrid');
+  const filtered = filter === 'all' ? services : services.filter(s => s.category === filter);
+  container.innerHTML = filtered.map(s => `
+    <div class="service-card">
+      ${s.badge ? `<span class="service-badge">${s.badge}</span>` : ''}
+      <div class="service-icon">${s.emoji}</div>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      <ul class="service-features">${s.features.map(f => `<li>${f}</li>`).join('')}</ul>
+      <div class="service-footer">
+        <div class="service-price"><small>A partir de</small><strong>R$ ${s.price.toFixed(2)}</strong></div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-service" onclick="addToCart(${s.id}, 'service')">Agendar</button>
+          <button class="btn-whats-service" onclick="whatsService('${s.name}')">💬</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+};
+
+window.filterProducts = function(cat, btn) {
+  document.querySelectorAll('.filters .filter-btn').forEach(b => {
+    if (b.onclick && b.onclick.toString().includes('filterProducts')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  renderProducts(cat);
+};
+
+window.filterServices = function(cat, btn) {
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderServices(cat);
+};
+
+/* ========= CARRINHO ========= */
+window.addToCart = async function(id, type = 'product') {
+  const list = type === 'product' ? products : services;
+  const item = list.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...item, qty: 1, type });
+  }
+  updateCart();
+  await persistCartItem(id, existing ? existing.qty : 1, type);
+  showToast(`${item.name} ${type === 'service' ? 'agendado' : 'adicionado'}!`);
+};
+
+window.removeFromCart = async function(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCart();
+  if (currentUser) {
+    try {
+      await deleteDoc(doc(db, "carts", currentUser.uid, "items", String(id)));
+    } catch (e) { console.warn("Falha ao remover no Firestore:", e); }
+  }
+};
+
+window.changeQty = async function(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) return removeFromCart(id);
+  updateCart();
+  await persistCartItem(id, item.qty, item.type);
+};
+
+async function persistCartItem(id, qty, type) {
+  if (!currentUser) return;
+  try {
+    await setDoc(doc(db, "carts", currentUser.uid, "items", String(id)), {
+      qty: Number(qty),
+      type: type || 'product'
+    });
+  } catch (e) {
+    console.warn("Não foi possível salvar o carrinho no Firestore:", e);
+  }
+}
+
+window.updateCart = function() {
+  const cartItems = document.getElementById('cartItems');
+  const cartCount = document.getElementById('cartCount');
+  const cartTotal = document.getElementById('cartTotal');
+
+  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+  cartCount.textContent = totalQty;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Seu carrinho está vazio</p>
+      </div>`;
+    cartTotal.textContent = 'R$ 0,00';
+    return;
+  }
+
+  cartItems.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="item-type">${item.type === 'service' ? '🔧 Serviço' : '🎮 Produto'}</div>
+        <h4>${item.name}</h4>
+        <div class="item-price">R$ ${(item.price * item.qty).toFixed(2)}</div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeFromCart(${item.id})">🗑️</button>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  cartTotal.textContent = `R$ ${total.toFixed(2)}`;
+};
+
+/* ========= CART UI ========= */
+window.toggleCart = function() {
+  document.getElementById('cartSidebar').classList.toggle('active');
+  document.getElementById('cartOverlay').classList.toggle('active');
+};
+window.openCart = function() {
+  document.getElementById('cartSidebar').classList.add('active');
+  document.getElementById('cartOverlay').classList.add('active');
+  document.getElementById('userDropdown').classList.remove('active');
+};
+
+/* ========= CHECKOUT ========= */
+window.openCheckout = function() {
+  if (cart.length === 0) { showToast('Adicione produtos ou serviços primeiro!'); return; }
+  if (!currentUser) {
+    showToast('Faça login para finalizar a compra!');
+    openAuth();
+    return;
+  }
+  document.getElementById('checkoutModal').classList.add('active');
+};
+window.closeCheckout = function() { document.getElementById('checkoutModal').classList.remove('active'); };
+
+window.finalizePurchase = async function(channel) {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+  const items = cart.map(i => `${i.qty}x ${i.type === 'service' ? '[SERVIÇO] ' : ''}${i.name}`).join('\n• ');
+
+  if (channel === 'WhatsApp') {
+    const email = currentUser?.email || "não logado";
+    const message = encodeURIComponent(
+      `🛒 *NOVO PEDIDO - SUPRA GAMES*\n\n` +
+      `👤 *Cliente:* ${email}\n\n` +
+      `📦 *Itens:*\n• ${items}\n\n` +
+      `💰 *Total: R$ ${total}*\n\nAguardo contato!`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+    showToast('Abrindo WhatsApp...');
+  } else if (channel === 'Site Oficial') {
+    alert(`✅ Pedido confirmado!\n\nItens:\n• ${items}\n\nTotal: R$ ${total}\n\nEm breve você receberá o link de pagamento.`);
+    showToast('Pedido confirmado!');
+  } else {
+    alert(`✅ Redirecionando para o ${channel}...\n\nItens:\n• ${items}\nTotal: R$ ${total}`);
+    showToast(`Abrindo ${channel}...`);
+  }
+
+  await clearCartRemote();
+  cart = [];
+  updateCart();
+  closeCheckout();
+  toggleCart();
+};
+
+async function clearCartRemote() {
+  if (!currentUser) return;
+  try {
+    const snap = await getDocs(collection(db, "carts", currentUser.uid, "items"));
+    for (const d of snap.docs) {
+      await deleteDoc(doc(db, "carts", currentUser.uid, "items", d.id));
+    }
+  } catch (e) { console.warn(e); }
+}
+
+window.whatsService = function(serviceName) {
+  const msg = encodeURIComponent(`Olá! Gostaria de um orçamento para: *${serviceName}*`);
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+};
+
+/* ========= AUTH UI ========= */
+window.openAuth = function() {
+  document.getElementById('authModal').classList.add('active');
+};
+window.closeAuth = function() {
+  document.getElementById('authModal').classList.remove('active');
+};
+window.switchAuthTab = function(tab) {
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('formLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('formRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('loginError').classList.remove('show');
+  document.getElementById('registerError').classList.remove('show');
+};
+
+function showAuthError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+function translateFirebaseError(code) {
+  const map = {
+    'auth/invalid-email': 'E-mail inválido.',
+    'auth/user-not-found': 'Usuário não encontrado.',
+    'auth/wrong-password': 'Senha incorreta.',
+    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/email-already-in-use': 'Este e-mail já está cadastrado.',
+    'auth/weak-password': 'Senha muito fraca (mínimo 6 caracteres).',
+    'auth/too-many-requests': 'Muitas tentativas. Tente mais tarde.',
+    'auth/network-request-failed': 'Sem conexão. Verifique sua internet.',
+    'auth/operation-not-allowed': 'Ative o login por e-mail no Firebase Console.'
+  };
+  return map[code] || 'Erro: ' + code;
+}
+
+window.handleLogin = async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginSubmit');
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  btn.disabled = true; btn.textContent = 'Entrando...';
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    closeAuth();
+    showToast('Login realizado! 👋');
+  } catch (err) {
+    showAuthError('loginError', translateFirebaseError(err.code));
+  } finally {
+    btn.disabled = false; btn.textContent = 'Entrar';
+  }
+};
+
+window.handleRegister = async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('registerSubmit');
+  const email = document.getElementById('registerEmail').value.trim();
+  const pwd = document.getElementById('registerPassword').value;
+  const pwd2 = document.getElementById('registerPasswordConfirm').value;
+  if (pwd !== pwd2) { showAuthError('registerError', 'As senhas não coincidem.'); return; }
+  btn.disabled = true; btn.textContent = 'Criando...';
+  try {
+    await createUserWithEmailAndPassword(auth, email, pwd);
+    closeAuth();
+    showToast('Conta criada com sucesso! 🎉');
+  } catch (err) {
+    showAuthError('registerError', translateFirebaseError(err.code));
+  } finally {
+    btn.disabled = false; btn.textContent = 'Criar conta';
+  }
+};
+
+window.logout = async function(e) {
+  if (e) e.stopPropagation(); 
+  try {
+    await clearCartRemote();
+    cart = [];
+    updateCart();
+    await signOut(auth);
+    document.getElementById('userDropdown').classList.remove('active');
+    showToast('Você saiu da conta.');
+  } catch (error) { 
+    console.warn("Erro ao deslogar:", error); 
+  }
+};
+
+window.toggleUserDropdown = function(e) {
+  e.stopPropagation();
+  document.getElementById('userDropdown').classList.toggle('active');
+};
+
+// CORREÇÃO: Fecha o menu apenas se clicar FORA dele. Adicionado o parâmetro (e) correto.
+document.addEventListener('click', (event) => {
+  const menu = document.getElementById('userMenu');
+  const dd = document.getElementById('userDropdown');
+  
+  if (dd && menu && !menu.contains(event.target)) {
+    dd.classList.remove('active');
+  }
+});
+
+/* ========= AUTH STATE ========= */
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  const loginBtn = document.getElementById('loginBtn');
+  const userMenu = document.getElementById('userMenu');
+
+  if (user) {
+    loginBtn.style.display = 'none';
+    userMenu.style.display = 'flex';
+    const initial = (user.email || '?')[0].toUpperCase();
+    document.getElementById('userAvatar').textContent = initial;
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('userEmailDropdown').textContent = user.email;
+    await loadCartFromFirestore(user.uid);
+  } else {
+    loginBtn.style.display = 'flex';
+    userMenu.style.display = 'none';
+    cart = [];
+    updateCart();
+  }
+});
+
+async function loadCartFromFirestore(uid) {
+  try {
+    const snap = await getDocs(collection(db, "carts", uid, "items"));
+    cart = [];
+    snap.forEach(d => {
+      const data = d.data();
+      const id = Number(d.id);
+      const type = data.type || 'product';
+      const list = type === 'product' ? products : services;
+      const prod = list.find(p => p.id === id);
+      if (prod) cart.push({ ...prod, qty: data.qty, type });
+    });
+    updateCart();
+  } catch (e) {
+    console.warn("Falha ao carregar carrinho:", e);
+  }
+}
+
+/* ========= TOAST ========= */
+window.showToast = function(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => toast.classList.remove('show'), 2500);
+};
+
+
+
+/* ========= INIT ========= */
+renderProducts();
+renderServices();
+updateCart();
+</script>
+
+</body>
+</html>

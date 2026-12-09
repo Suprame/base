@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Master - Supra Games</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #0f0f1a; color: #fff; min-height: 100vh; }
+
+header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 15px 5%; box-shadow: 0 4px 20px rgba(0,0,0,0.5); border-bottom: 2px solid #ffd700; display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon { width: 45px; height: 45px; background: linear-gradient(135deg, #ffd700, #ffb300); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #000; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+.logo-text h1 { font-size: 22px; color: #fff; letter-spacing: 1px; }
+.logo-text span { font-size: 10px; color: #ffd700; letter-spacing: 2px; }
+.back-btn { background: transparent; color: #ccc; border: 1px solid #444; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600; text-decoration: none; transition: 0.3s; font-size: 14px; }
+.back-btn:hover { border-color: #fff; color: #fff; }
+
+.container { max-width: 1200px; margin: 40px auto; padding: 0 5%; }
+.page-title { margin-bottom: 30px; }
+.page-title h2 { font-size: 28px; color: #ffd700; margin-bottom: 5px; }
+.page-title p { color: #888; font-size: 14px; }
+
+.tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 10px; flex-wrap: wrap; }
+.tab-btn { background: #16213e; border: 1px solid #333; color: #ccc; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+.tab-btn.active { background: #ffd700; color: #000; border-color: #ffd700; }
+
+/* Formulário */
+.admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px; background: #1a1a2e; padding: 25px; border-radius: 16px; border: 1px solid #333; }
+.form-title { grid-column: span 2; font-size: 18px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+.admin-form input, .admin-form select, .admin-form textarea { background: #0f0f1a; border: 1px solid #333; color: #fff; padding: 12px 15px; border-radius: 8px; font-size: 14px; width: 100%; outline: none; }
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { border-color: #ffd700; }
+.admin-form textarea { grid-column: span 2; resize: vertical; min-height: 80px; }
+.admin-form button { grid-column: span 2; background: #ffd700; color: #000; font-weight: bold; font-size: 15px; padding: 14px; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.admin-form button:hover { background: #ffea00; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,215,0,0.3); }
+
+/* Upload de Imagem */
+.image-upload-box { grid-column: span 2; display: flex; gap: 15px; align-items: center; background: #0f0f1a; padding: 15px; border-radius: 8px; border: 1px dashed #555; }
+.image-preview { width: 80px; height: 80px; border-radius: 8px; background: #16213e; display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; border: 1px solid #333; }
+.image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.image-upload-info { flex: 1; }
+.image-upload-info p { font-size: 13px; color: #aaa; margin-bottom: 8px; }
+.image-upload-info input[type="file"] { color: #fff; font-size: 13px; }
+
+/* Listas */
+.list-container { display: flex; flex-direction: column; gap: 15px; }
+.admin-item { display: flex; justify-content: space-between; align-items: center; background: #1a1a2e; padding: 20px; border-radius: 12px; border: 1px solid #333; transition: 0.3s; }
+.admin-item:hover { border-color: #555; }
+.admin-item-img { width: 60px; height: 60px; border-radius: 8px; background: #16213e; display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; flex-shrink: 0; }
+.admin-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.admin-item-info { flex: 1; margin-left: 15px; }
+.admin-item-info h4 { color: #fff; font-size: 16px; margin-bottom: 5px; }
+.admin-item-info p { color: #888; font-size: 13px; margin-bottom: 5px;}
+.admin-item-info span { color: #ffd700; font-weight: bold; font-size: 16px; }
+.admin-item-actions { display: flex; gap: 10px; }
+.btn-edit { background: #0f3460; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.btn-edit:hover { background: #1a4a8a; }
+.btn-delete { background: rgba(233,69,96,0.2); color: #ff6b6b; border: 1px solid #e94560; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.btn-delete:hover { background: #e94560; color: #fff; }
+
+/* Pedidos e Usuários */
+.pedido-card { background: #1a1a2e; border-radius: 12px; padding: 20px; border: 1px solid #333; display: flex; flex-direction: column; gap: 15px; }
+.pedido-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 15px; }
+.pedido-header strong { color: #fff; font-size: 16px; }
+.pedido-header span { color: #ffd700; font-weight: bold; font-size: 18px; }
+.pedido-itens { color: #ccc; font-size: 14px; line-height: 1.6; }
+.pedido-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #888; margin-top: 10px; }
+.badge-canal { background: #0f3460; color: #6bb5ff; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+
+#loading { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 80vh; text-align: center; }
+.spinner { width: 50px; height: 50px; border: 5px solid #333; border-top-color: #ffd700; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#aviso { display: none; flex-direction: column; align-items: center; justify-content: center; height: 80vh; text-align: center; }
+#aviso h2 { color: #e94560; margin-bottom: 10px; font-size: 28px; }
+
+@media (max-width: 768px) {
+    .admin-form { grid-template-columns: 1fr; }
+    .admin-form textarea, .admin-form button, .form-title, .image-upload-box { grid-column: span 1; }
+    .admin-item { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .admin-item-info { margin-left: 0; }
+    .admin-item-actions { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <div class="logo-icon">SG</div>
+        <div class="logo-text">
+            <h1>SUPRA GAMES</h1>
+            <span>PAINEL MASTER</span>
+        </div>
+    </a>
+    <a href="index.html" class="back-btn">← Voltar para a Loja</a>
+</header>
+
+<div id="loading">
+    <div class="spinner"></div>
+    <h2 style="color: #ffd700;">Verificando credenciais...</h2>
+</div>
+
+<div id="aviso">
+    <h2>⛔ Acesso Negado</h2>
+    <p>Você não tem permissões de administrador.</p>
+</div>
+
+<div class="container" id="adminContent" style="display: none;">
+    <div class="page-title">
+        <h2>👑 Painel de Controle</h2>
+        <p>Bem-vindo, mestre. Gerencie sua loja.</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="mudarAba('produtos', this)">📦 Produtos</button>
+        <button class="tab-btn" onclick="mudarAba('pedidos', this)">🛒 Pedidos</button>
+        <button class="tab-btn" onclick="mudarAba('usuarios', this)">👥 Administradores</button>
+    </div>
+
+    <!-- ABA PRODUTOS -->
+    <div id="abaProdutos">
+        <form class="admin-form" id="formProduto" onsubmit="salvarProduto(event)">
+            <div class="form-title" id="formTitulo">Adicionar Novo Produto</div>
+            <input type="hidden" id="prodId">
+            <input type="hidden" id="prodImagemAtual">
+            
+            <div>
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">Nome do Produto</label>
+                <input type="text" id="prodNome" required placeholder="Ex: PlayStation 5">
+            </div>
+            
+            <div>
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">Categoria</label>
+                <select id="prodCategoria" required>
+                    <option value="playstation">PlayStation</option>
+                    <option value="xbox">Xbox</option>
+                    <option value="console">Serviço de Console</option>
+                    <option value="pc">Serviço de PC</option>
+                </select>
+            </div>
+            
+            <div>
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">Preço Atual (R$)</label>
+                <input type="number" id="prodPreco" step="0.01" required placeholder="Ex: 3500.00">
+            </div>
+            
+            <div>
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">Preço Antigo (Opcional)</label>
+                <input type="number" id="prodPrecoAntigo" step="0.01" placeholder="Ex: 4000.00">
+            </div>
+
+            <div>
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">Tag Promocional (Opcional)</label>
+                <input type="text" id="prodTag" placeholder="Ex: OFERTA, NOVO, TOP">
+            </div>
+
+            <!-- UPLOAD DE FOTO -->
+            <div class="image-upload-box">
+                <div class="image-preview" id="previewBox">
+                    <span style="color:#666; font-size:20px;">📷</span>
+                </div>
+                <div class="image-upload-info">
+                    <p>Selecione a imagem do produto (JPG/PNG)</p>
+                    <input type="file" id="prodImagem" accept="image/*" onchange="mostrarPreview(event)">
+                </div>
+            </div>
+            
+            <div style="grid-column: span 2;">
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">Descrição</label>
+                <textarea id="prodDesc" required placeholder="Descrição detalhada do item..."></textarea>
+            </div>
+            
+            <button type="submit" id="btnSalvar">➕ Cadastrar Produto</button>
+            <button type="button" id="btnCancelar" onclick="cancelarEdicao()" style="display:none; background: #333; color: #fff;">Cancelar Edição</button>
+        </form>
+
+        <div class="list-container" id="listaProdutos"></div>
+    </div>
+
+    <!-- ABA PEDIDOS -->
+    <div id="abaPedidos" style="display: none;">
+        <div class="list-container" id="listaPedidos"></div>
+    </div>
+
+    <!-- ABA USUÁRIOS -->
+    <div id="abaUsuarios" style="display: none;">
+        <div class="admin-form" style="margin-bottom: 20px;">
+            <div class="form-title">Adicionar Novo Administrador</div>
+            <div style="grid-column: span 2; color: #aaa; font-size: 13px; margin-bottom: 10px;">
+                Crie a conta no site primeiro, pegue o UID no Firebase Console e cole abaixo.
+            </div>
+            <div>
+                <label style="font-size:12px; color:#888; margin-bottom:5px; display:block;">UID do Usuário</label>
+                <input type="text" id="novoAdminUid" placeholder="Ex: f8CDfnwp7lOyc2bDflIAUrTvPvA2">
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+                <button type="button" onclick="adicionarAdmin()" style="width: 100%;">👑 Dar Acesso Master</button>
+            </div>
+        </div>
+        <div class="list-container" id="listaAdmins"></div>
+    </div>
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, collection, getDocs, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+// IMPORTANDO FIREBASE STORAGE
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDd9hrwTWQPg0S03nWxX1UhDMdIe-Gdrqo",
+  authDomain: "supra-games.firebaseapp.com",
+  projectId: "supra-games",
+  storageBucket: "supra-games.firebasestorage.app",
+  messagingSenderId: "1037869043351",
+  appId: "1:1037869043351:web:20e71e8488ae4c9231a3d2",
+  measurementId: "G-4LGSVH7QZ5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app); // INICIALIZANDO STORAGE
+
+let produtos = [];
+
+// VERIFICAÇÃO DE SEGURANÇA
+onAuthStateChanged(auth, async (user) => {
+    if (user) {
+        const tokenResult = await user.getIdTokenResult();
+        if (tokenResult.claims.admin === true) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('adminContent').style.display = 'block';
+            carregarProdutos();
+        } else {
+            bloquearAcesso();
+        }
+    } else {
+        bloquearAcesso();
+    }
+});
+
+function bloquearAcesso() {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('aviso').style.display = 'flex';
+    setTimeout(() => { window.location.href = 'index.html'; }, 3000);
+}
+
+window.mudarAba = async function(aba, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.getElementById('abaProdutos').style.display = aba === 'produtos' ? 'block' : 'none';
+    document.getElementById('abaPedidos').style.display = aba === 'pedidos' ? 'block' : 'none';
+    document.getElementById('abaUsuarios').style.display = aba === 'usuarios' ? 'block' : 'none';
+
+    if (aba === 'pedidos') await carregarPedidos();
+    if (aba === 'usuarios') await carregarAdmins();
+};
+
+/* ================= PREVIEW DA IMAGEM ================= */
+window.mostrarPreview = function(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('previewBox').innerHTML = `<img src="${e.target.result}">`;
+        }
+        reader.readAsDataURL(file);
+    }
+};
+
+/* ================= PRODUTOS ================= */
+async function carregarProdutos() {
+    const snap = await getDocs(collection(db, "produtos"));
+    produtos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderizarListaProdutos();
+}
+
+function renderizarListaProdutos() {
+    const lista = document.getElementById('listaProdutos');
+    if (produtos.length === 0) {
+        lista.innerHTML = '<p style="color: #888; text-align: center;">Nenhum produto cadastrado.</p>';
+        return;
+    }
+
+    lista.innerHTML = produtos.map(p => `
+        <div class="admin-item">
+            <div class="admin-item-img">
+                ${p.imagemUrl ? `<img src="${p.imagemUrl}">` : p.emoji}
+            </div>
+            <div class="admin-item-info">
+                <h4>${p.name}</h4>
+                <p>${p.category.toUpperCase()} | ${p.tag || 'SEM TAG'}</p>
+                <span>R$ ${p.price.toFixed(2)}</span>
+            </div>
+            <div class="admin-item-actions">
+                <button class="btn-edit" onclick="prepararEdicao('${p.id}')">Editar</button>
+                <button class="btn-delete" onclick="apagarProduto('${p.id}')">Excluir</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+window.salvarProduto = async function(e) {
+    e.preventDefault();
+    const id = document.getElementById('prodId').value;
+    const btn = document.getElementById('btnSalvar');
+    const fileInput = document.getElementById('prodImagem');
+    
+    btn.disabled = true; btn.textContent = 'Processando...';
+
+    let imagemUrl = document.getElementById('prodImagemAtual').value;
+
+    try {
+        // 1. Se o usuário selecionou uma nova imagem, faz o upload
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const storageRef = ref(storage, 'produtos/' + Date.now() + '_' + file.name);
+            const snapshot = await uploadBytes(storageRef, file);
+            imagemUrl = await getDownloadURL(snapshot.ref);
+        }
+
+        // 2. Prepara os dados
+        const produto = {
+            name: document.getElementById('prodNome').value,
+            price: parseFloat(document.getElementById('prodPreco').value),
+            oldPrice: document.getElementById('prodPrecoAntigo').value ? parseFloat(document.getElementById('prodPrecoAntigo').value) : null,
+            category: document.getElementById('prodCategoria').value,
+            tag: document.getElementById('prodTag').value.toUpperCase() || 'NOVO',
+            desc: document.getElementById('prodDesc').value,
+            imagemUrl: imagemUrl || null // Salva o link da imagem
+        };
+
+        // 3. Salva no Firestore
+        if (id) {
+            await updateDoc(doc(db, "produtos", id), produto);
+        } else {
+            await addDoc(collection(db, "produtos"), produto);
+        }
+        
+        cancelarEdicao();
+        carregarProdutos();
+    } catch (err) {
+        alert("Erro ao salvar: " + err.message);
+    } finally {
+        btn.disabled = false; 
+        btn.textContent = '➕ Cadastrar Produto';
+    }
+};
+
+window.prepararEdicao = function(id) {
+    const p = produtos.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('prodId').value = p.id;
+    document.getElementById('prodNome').value = p.name;
+    document.getElementById('prodPreco').value = p.price;
+    document.getElementById('prodPrecoAntigo').value = p.oldPrice || '';
+    document.getElementById('prodCategoria').value = p.category;
+    document.getElementById('prodTag').value = p.tag || '';
+    document.getElementById('prodDesc').value = p.desc;
+    
+    document.getElementById('prodImagemAtual').value = p.imagemUrl || '';
+    document.getElementById('prodImagem').value = ''; // Limpa input file
+    
+    if (p.imagemUrl) {
+        document.getElementById('previewBox').innerHTML = `<img src="${p.imagemUrl}">`;
+    } else {
+        document.getElementById('previewBox').innerHTML = `<span style="color:#666; font-size:20px;">📷</span>`;
+    }
+
+    document.getElementById('formTitulo').textContent = '✏️ Editando Produto';
+    document.getElementById('btnSalvar').textContent = '💾 Salvar Alterações';
+    document.getElementById('btnCancelar').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.cancelarEdicao = function() {
+    document.getElementById('formProduto').reset();
+    document.getElementById('prodId').value = '';
+    document.getElementById('prodImagemAtual').value = '';
+    document.getElementById('previewBox').innerHTML = `<span style="color:#666; font-size:20px;">📷</span>`;
+    document.getElementById('formTitulo').textContent = 'Adicionar Novo Produto';
+    document.getElementById('btnSalvar').textContent = '➕ Cadastrar Produto';
+    document.getElementById('btnCancelar').style.display = 'none';
+};
+
+window.apagarProduto = async function(id) {
+    if (!confirm("Tem certeza que deseja excluir este produto?")) return;
+    await deleteDoc(doc(db, "produtos", id));
+    carregarProdutos();
+};
+
+/* ================= PEDIDOS ================= */
+async function carregarPedidos() {
+    const lista = document.getElementById('listaPedidos');
+    lista.innerHTML = '<p style="color: #888;">Buscando pedidos...</p>';
+    const snap = await getDocs(collection(db, "pedidos"));
+    
+    if (snap.empty) {
+        lista.innerHTML = '<p style="color: #888; text-align: center;">Ainda não há pedidos.</p>';
+        return;
+    }
+
+    let pedidos = snap.docs.map(d => d.data());
+    pedidos.sort((a, b) => new Date(b.data) - new Date(a.data));
+
+    lista.innerHTML = pedidos.map(p => `
+        <div class="pedido-card">
+            <div class="pedido-header">
+                <div><strong>${p.clienteEmail}</strong><br><small style="color:#666;">UID: ${p.clienteUid}</small></div>
+                <span>R$ ${p.total.toFixed(2)}</span>
+            </div>
+            <div class="pedido-itens">${p.itens.map(i => `• ${i.qty}x ${i.name}`).join('<br>')}</div>
+            <div class="pedido-footer"><span class="badge-canal">${p.canal}</span><span>${new Date(p.data).toLocaleString('pt-BR')}</span></div>
+        </div>
+    `).join('');
+}
+
+/* ================= ADMINISTRADORES ================= */
+async function carregarAdmins() {
+    const lista = document.getElementById('listaAdmins');
+    lista.innerHTML = '<p style="color: #888;">Buscando administradores...</p>';
+
+    try {
+        const snap = await getDocs(collection(db, "admins"));
+        let html = `
+            <div class="admin-item" style="border-color: #ffd700; background: rgba(255,215,0,0.05);">
+                <div class="admin-item-info">
+                    <h4>👑 Você (Master Principal)</h4>
+                    <p>${auth.currentUser.email}</p>
+                    <span>UID: ${auth.currentUser.uid}</span>
+                </div>
+            </div>
+        `;
+        snap.forEach(doc => {
+            const data = doc.data();
+            if (data.uid !== auth.currentUser.uid) {
+                html += `
+                    <div class="admin-item">
+                        <div class="admin-item-info">
+                            <h4>👤 Administrador</h4>
+                            <p>${data.email || 'Sem e-mail registrado'}</p>
+                            <span>UID: ${data.uid}</span>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        lista.innerHTML = html;
+    } catch(e) {
+        lista.innerHTML = `<p style="color:#e94560;">Erro: ${e.message}</p>`;
+    }
+}
+
+window.adicionarAdmin = async function() {
+    const uid = document.getElementById('novoAdminUid').value.trim();
+    if (!uid) return alert("Por favor, digite o UID.");
+
+    try {
+        await addDoc(collection(db, "admins"), { 
+            uid: uid, 
+            adicionadoPor: auth.currentUser.email,
+            data: new Date().toISOString()
+        });
+        document.getElementById('novoAdminUid').value = '';
+        alert("Registro salvo no painel!\n\n⚠️ Para ativar o poder real, rode o script 'set-admin.js' com esse UID.");
+        carregarAdmins();
+    } catch(e) {
+        alert("Erro: " + e.message);
+    }
+};
+</script>
+
+</body>
+</html>
